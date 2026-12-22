@@ -1,0 +1,17 @@
+---
+- name: Deploy Monitoring Stack
+  hosts: localhost
+  connection: local
+  become: yes
+
+  tasks:
+    - name: Tear down existing containers
+      community.docker.docker_compose_v2:
+        project_src: /path/to/your/project/folder # replace /path/to/your/project/folder with the actual path where your docker-compose.yml is saved
+        state: absent
+
+    - name: Deploy updated monitoring stack
+      community.docker.docker_compose_v2:
+        project_src: /path/to/your/project/folder  # replace /path/to/your/project/folder with the actual path where your docker-compose.yml is saved
+        state: present
+        pull: always
