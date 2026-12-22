@@ -6,6 +6,7 @@ A containerized monitoring stack built with Docker Compose to track network perf
 * **Exporter (`snmp-exporter`):** Collects hardware and network interface metrics from the router or other network devices.
 * **Prometheus:** Scrapes and stores time-series metrics from the exporter.
 * **Grafana:** Connects to Prometheus to visualize bandwidth, CPU, and memory usage on a live dashboard.
+* **Ansible:** Ansible playbook to automate the deployment of the network-monitoring stack.  
 
 ## Quick Start
 1. Clone this repository to your Linux host.
