@@ -1,0 +1,49 @@
+networks:
+  monitoring_net:
+    driver: bridge
+
+volumes:
+  prometheus_data:
+  grafana_data:
+
+services:
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: prometheus
+    restart: unless-stopped
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.retention.time=30d'
+    ports:
+      - "9090:9090"
+    networks:
+      - network-name  #replace with the name of your bridge network
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: grafana
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    volumes:
+      - grafana_data:/var/lib/grafana
+    environment:
+      - GF_SECURITY_ADMIN_USER=*****  # Replace ***** with your desired Grafana admin username
+      - GF_SECURITY_ADMIN_PASSWORD=*****  # Replace ***** with your desired Grafana admin password
+    networks:
+      - monitoring_net
+
+  snmp-exporter:
+    image: prom/snmp-exporter:latest
+    container_name: snmp-exporter
+    ports:
+      - "9116:9116"
+    networks:
+      - network-name  #match the same network from prometheus service above
+    # Uncomment the line below ONLY if you are using a custom snmp.yml file
+    # volumes:
+    #   - ./snmp_exporter/snmp.yml:/etc/snmp_exporter/snmp.yml
+    restart: unless-stopped
